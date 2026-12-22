@@ -1,0 +1,45 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "启动平台（8080）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run.py",
+      "args": ["--port", "8080"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "justMyCode": false
+    },
+    {
+      "name": "启动 MCP 服务（8000）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/mcp_service/server.py",
+      "args": ["--transport", "streamable-http", "--host", "0.0.0.0", "--port", "8000"],
+      "cwd": "${workspaceFolder}/mcp_service",
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "justMyCode": false
+    },
+    {
+      "name": "启动平台（热重载）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run.py",
+      "args": ["--port", "8080", "--reload"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "justMyCode": false
+    }
+  ],
+  "compounds": [
+    {
+      "name": "全栈本地调试（平台 + MCP）",
+      "configurations": ["启动 MCP 服务（8000）", "启动平台（8080）"],
+      "stopAll": true
+    }
+  ]
+}

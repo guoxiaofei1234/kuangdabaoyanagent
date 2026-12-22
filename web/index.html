@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>矿大升学指导与推免服务平台</title>
+  <meta name="description" content="中国矿业大学升学指导与推免服务平台：政策问答、资格自评、排名测算、材料风险扫描、文件交付与人工复核。" />
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/css/app.css" />
+</head>
+<body>
+  <header class="portal-nav">
+    <div class="inner">
+      <a class="brand" href="/">
+        <span class="logo">CUMT</span>
+        <span>矿大升学指导与推免服务平台<small>中国矿业大学 · 升学服务与推免业务</small></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#notice">政策公告</a>
+        <a href="#guide">升学指南</a>
+        <a href="#schools">院校信息</a>
+        <a href="#faq">公开问答</a>
+        <a href="#howto">使用说明</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn ghost sm" id="btnLogin">登录</button>
+        <button class="btn sm" id="btnRegister">注册</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="inner">
+      <div>
+        <span class="tag">推免业务全流程 · Agent 智能执行层</span>
+        <h1>把推免从<em>“到处问”</em><br />变成一套可验证的工作流</h1>
+        <p class="lead">
+          政策条款精确检索、资格逐条判定、排名与入围线测算、材料缺口与截止风险扫描、
+          自评表与个人陈述文件交付，全部由 15 个 MCP 工具完成计算与生成，政策老师负责人工复核。
+        </p>
+        <div class="cta">
+          <button class="btn gold" id="ctaEnter">进入工作台</button>
+          <a class="btn ghost" href="#howto">查看使用说明</a>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="hp-head"><span>系统运行状态</span><span id="heroTime">--:--</span></div>
+        <div class="hp-row"><i class="dot"></i><span>MCP 工具服务</span><b id="heroTools">15 个工具</b></div>
+        <div class="hp-row"><i class="dot gold"></i><span>政策库条款</span><b id="heroClauses">—</b></div>
+        <div class="hp-row"><i class="dot"></i><span>在册学生</span><b id="heroStudents">—</b></div>
+        <div class="hp-row"><i class="dot gold"></i><span>人工复核</span><b>老师终审</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="notice">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Notice</div>
+        <h2>政策公告</h2>
+        <p>学院推免工作通知、细则发布与材料截止提醒。</p>
+      </div>
+      <button class="btn ghost sm" id="btnPolicies">查看政策库</button>
+    </div>
+    <div class="grid cols-3" id="announcementList">
+      <div class="card"><div class="skeleton" style="height:16px;width:60%"></div><div class="skeleton mt-8" style="height:12px"></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="guide" style="padding-top:0">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Guides</div>
+        <h2>升学指南</h2>
+        <p>政策老师维护的解读与行动清单，按阶段推进。</p>
+      </div>
+    </div>
+    <div class="grid cols-3" id="guideList"></div>
+  </section>
+
+  <section class="section" id="schools" style="padding-top:0">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Schools</div>
+        <h2>院校信息</h2>
+        <p>目标院校方向与材料截止时间参考，具体以院校公告为准。</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>院校</th><th>层次</th><th>方向 / 专业</th><th>材料截止</th><th>说明</th></tr></thead>
+        <tbody id="schoolRows"><tr><td colspan="5" class="empty">加载中…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">FAQ</div>
+        <h2>公开问答示例</h2>
+        <p>这些问题在登录后都可以让 Agent 调工具给出带依据的答案。</p>
+      </div>
+    </div>
+    <div class="qa-list" id="faqList"></div>
+  </section>
+
+  <section class="section" id="howto" style="padding-top:0">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">How it works</div>
+        <h2>系统使用说明</h2>
+        <p>四步完成从自查到复核的闭环。</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step"><h4>登录并补全档案</h4><p>填写绩点、单门最低绩点、公选学分、测评排名与英语成绩，作为所有判定的输入。</p></div>
+      <div class="step"><h4>用 Agent 做自查</h4><p>政策问答、资格自评、排名测算、材料与风险扫描，数字判定全部走 MCP 工具。</p></div>
+      <div class="step"><h4>生成并下载文件</h4><p>资格自评表、材料清单、面试练习表、申请追踪表、个人陈述 Word 直接下载。</p></div>
+      <div class="step"><h4>政策老师复核</h4><p>资格结论、风险等级与陈述定稿进入复核队列，老师给出最终意见并留痕。</p></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Roles</div>
+        <h2>四类角色，职责清晰</h2>
+        <p>Agent 在中间负责理解、计算、生成与流转，高风险环节交给老师。</p>
+      </div>
+    </div>
+    <div class="grid cols-4">
+      <div class="role-card">
+        <div class="who"><span class="ico">生</span>学生</div>
+        <ul><li>发起任务、维护档案</li><li>查看判定与文件</li><li>确认复核结果</li></ul>
+      </div>
+      <div class="role-card">
+        <div class="who"><span class="ico">师</span>升学指导老师</div>
+        <ul><li>复核资格与风险</li><li>维护政策解读</li><li>查看问答与建议</li></ul>
+      </div>
+      <div class="role-card">
+        <div class="who"><span class="ico">管</span>系统管理员</div>
+        <ul><li>用户与角色管理</li><li>政策库与规则参数</li><li>MCP / 模型与审计</li></ul>
+      </div>
+      <div class="role-card">
+        <div class="who"><span class="ico">访</span>访客</div>
+        <ul><li>浏览政策公告</li><li>查看升学指南</li><li>了解公开问答</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="portal-footer">
+    <div class="inner">
+      <div>
+        <b>矿大升学指导与推免服务平台</b><br />
+        中国矿业大学 · 升学服务与推免业务演示系统
+      </div>
+      <div>政策依据：中矿大教字〔2021〕19 号，最终以学院当年实施细则为准。</div>
+    </div>
+  </footer>
+
+  <div id="authModal"></div>
+
+  <script type="module" src="/assets/js/portal.js"></script>
+</body>
+</html>

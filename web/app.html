@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>工作台 · 矿大升学指导与推免服务平台</title>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/css/app.css" />
+</head>
+<body>
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/">
+        <span class="logo">CUMT</span>
+        <span>矿大升学指导<small>与推免服务平台</small></span>
+      </a>
+      <div class="role-tag" id="roleTag">—</div>
+      <nav class="side-nav" id="sideNav"></nav>
+      <div class="side-foot">
+        <div>服务层：15 个 MCP 业务工具</div>
+        <div class="mt-8"><a href="/" target="_blank">查看公共门户 →</a></div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn mobile-toggle" id="navToggle" aria-label="菜单">≡</button>
+        <div class="crumb"><b id="crumbTitle">概览</b><span id="crumbSub"></span></div>
+        <div class="right">
+          <button class="icon-btn" id="btnBell" title="通知">✉<span class="dot hidden" id="bellDot"></span></button>
+          <div class="user-chip">
+            <div class="avatar" id="avatar">—</div>
+            <div>
+              <div class="name" id="userName">—</div>
+              <div class="role" id="userRole">—</div>
+            </div>
+          </div>
+          <button class="btn ghost sm" id="btnLogout">退出</button>
+        </div>
+      </header>
+      <main class="view" id="view"></main>
+    </div>
+  </div>
+
+  <script type="module" src="/assets/js/app.js"></script>
+</body>
+</html>

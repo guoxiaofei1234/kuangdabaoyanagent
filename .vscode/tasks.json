@@ -1,0 +1,31 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "安装依赖（venv）",
+      "type": "shell",
+      "command": "python -m venv .venv; .\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt",
+      "problemMatcher": []
+    },
+    {
+      "label": "启动平台",
+      "type": "shell",
+      "command": ".\\.venv\\Scripts\\python.exe run.py --port 8080",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "启动 MCP 服务",
+      "type": "shell",
+      "command": ".\\.venv\\Scripts\\python.exe mcp_service/server.py --transport streamable-http --port 8000",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Docker 全栈启动",
+      "type": "shell",
+      "command": "docker compose up -d --build",
+      "problemMatcher": []
+    }
+  ]
+}

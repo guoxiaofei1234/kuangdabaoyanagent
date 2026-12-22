@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+data/*.db
+data/mcp_generated/
+data/files/
+data/backups/
+.env
+*.log
+.DS_Store
+node_modules/

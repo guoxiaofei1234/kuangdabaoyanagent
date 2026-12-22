@@ -1,0 +1,58 @@
+name: cumt-tuimian-platform
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: cumt
+      POSTGRES_PASSWORD: cumt123456
+      POSTGRES_DB: cumt
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cumt -d cumt"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  mcp:
+    build: ./mcp_service
+    environment:
+      MCP_GEN_DIR: /app/generated
+      TZ: Asia/Shanghai
+    volumes:
+      - mcp_files:/app/generated
+    expose:
+      - "8000"
+    restart: unless-stopped
+
+  web:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      APP_NAME: 矿大升学指导与推免服务平台
+      SECRET_KEY: please-change-this-secret-in-production
+      DATABASE_URL: postgresql+psycopg2://cumt:cumt123456@db:5432/cumt
+      MCP_MODE: http
+      MCP_URL: http://mcp:8000/mcp
+      # 与 MCP 服务共享生成目录，平台直接接管文件并改写下载地址
+      MCP_GEN_DIR: /app/mcp_generated
+      TZ: Asia/Shanghai
+    volumes:
+      - platform_files:/app/data/files
+      - platform_backups:/app/data/backups
+      - mcp_files:/app/mcp_generated
+    depends_on:
+      db:
+        condition: service_healthy
+      mcp:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  dbdata:
+  platform_files:
+  platform_backups:
+  mcp_files:
